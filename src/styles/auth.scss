@@ -85,6 +85,43 @@
         }
       }
     }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.75rem;
+    }
+
+    .forgot-link,
+    .auth-inline-link {
+      color: vars.$accent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 2px solid vars.$accent;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+    }
+
+    .auth-message {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: vars.$text-secondary;
+    }
+
+    .auth-error {
+      margin: 0.5rem 0 0;
+      font-size: 0.95rem;
+      color: vars.$negative;
+    }
   }
 
   .submit-container {

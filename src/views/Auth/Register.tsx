@@ -62,12 +62,25 @@ function Register() {
       const data = await response.text();
 
       switch (response.status) {
-        case 200:
-          toast.success("Registration successful", toastConfig);
+        case 200: {
+          let verificationSent = true;
+          try {
+            verificationSent = JSON.parse(data)?.emailVerificationSent !== false;
+          } catch {
+            // ignore non-JSON success body
+          }
+
+          toast.success(
+            verificationSent
+              ? "Account created. Check your email to verify it before logging in."
+              : "Account created, but we could not send the verification email. Use “Resend verification” on the login page.",
+            { ...toastConfig, autoClose: 4000 }
+          );
           setTimeout(() => {
             navigate("/login");
-          }, 1000);
+          }, 2500);
           break;
+        }
 
         case 400: // Zod validation errors
           toast.error(data, toastConfig);

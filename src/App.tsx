@@ -11,6 +11,12 @@ import "react-toastify/dist/ReactToastify.css";
 
 const Login = lazy(() => import("./views/Auth/Login"));
 const Register = lazy(() => import("./views/Auth/Register.tsx"));
+const ForgotPassword = lazy(() => import("./views/Auth/ForgotPassword.tsx"));
+const ResetPassword = lazy(() => import("./views/Auth/ResetPassword.tsx"));
+const VerifyEmail = lazy(() => import("./views/Auth/VerifyEmail.tsx"));
+const ResendVerification = lazy(
+  () => import("./views/Auth/ResendVerification.tsx")
+);
 const Dashboard = lazy(() => import("./views/Dashboard/Dashboard.tsx"));
 const CategoryList = lazy(() => import("./views/Category/CategoryList"));
 const NewCategory = lazy(() => import("./views/Category/NewCategory.tsx"));
@@ -118,6 +124,24 @@ function App() {
                 <Navigate to="/dashboard" />
               ) : (
                 <Login setUser={setUser} />
+              )
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={
+              user.loggedIn ? <Navigate to="/dashboard" /> : <ForgotPassword />
+            }
+          />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route
+            path="/resend-verification"
+            element={
+              user.loggedIn ? (
+                <Navigate to="/dashboard" />
+              ) : (
+                <ResendVerification />
               )
             }
           />

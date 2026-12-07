@@ -22,6 +22,7 @@ function Login({
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [needsVerification, setNeedsVerification] = useState(false);
 
   const toastConfig = {
     position: "top-center" as const,
@@ -60,10 +61,16 @@ function Login({
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (!response.ok || !data.token || !data.user) {
-        const msg = data?.message || "Unexpected login error";
+      if (!response.ok || !data?.token || !data?.user) {
+        setNeedsVerification(
+          response.status === 403 && data?.error === "Email not verified"
+        );
+        const msg =
+          typeof data === "string"
+            ? data
+            : data?.message || data?.error || "Unexpected login error";
         toast.error(msg, toastConfig);
         return;
       }
@@ -129,6 +136,20 @@ function Login({
               onKeyDown={handleKeyDown}
             />
           </div>
+          <div className="forgot-row">
+            <Link to="/forgot-password" className="forgot-link">
+              Forgot password?
+            </Link>
+          </div>
+          {needsVerification && (
+            <p className="auth-message">
+              Need a new verification link?{" "}
+              <Link to="/resend-verification" className="auth-inline-link">
+                Resend it
+              </Link>
+              .
+            </p>
+          )}
         </fieldset>
         <div className="submit-container">
           <button
