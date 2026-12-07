@@ -117,6 +117,38 @@
       line-height: 1.4;
     }
 
+    .series-scope {
+      width: 100%;
+      align-self: stretch;
+      margin: 14px 0 0;
+      padding: 11px 12px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: vars.$bg-card-elevated;
+      border: 1px solid vars.$border-subtle;
+      border-radius: vars.$radius-sm;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        margin: 1px 0 0;
+        padding: 0;
+        accent-color: vars.$accent;
+        cursor: pointer;
+      }
+
+      span {
+        color: vars.$text-secondary;
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+    }
+
     .transaction-impact {
       width: 100%;
       margin-top: 20px;

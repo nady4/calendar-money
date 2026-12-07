@@ -28,6 +28,9 @@ function EditTransaction({ user, setUser, transaction }: EditTransactionProps) {
   const [repeats, setRepeats] = useState<"weekly" | "monthly" | null>(
     transaction.repeat || null
   );
+  const [applyToFuture, setApplyToFuture] = useState(
+    Boolean(transaction.group)
+  );
   const [disableSubmitButton, setDisableSubmitButton] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -99,6 +102,7 @@ function EditTransaction({ user, setUser, transaction }: EditTransactionProps) {
       category,
       repeats,
       group: transaction.group,
+      applyToFuture,
     };
 
     try {
@@ -120,8 +124,12 @@ function EditTransaction({ user, setUser, transaction }: EditTransactionProps) {
 
       setUser(toUserState(data.user));
       const savedTotal = getDayTotal(data.user.transactions, date);
+      const scope =
+        transaction.group && applyToFuture
+          ? "Saved this and future occurrences."
+          : "Saved this entry.";
       toast.success(
-        `Saved. ${date.toLocaleString("en", {
+        `${scope} ${date.toLocaleString("en", {
           month: "long",
           day: "numeric"
         })} now ends at $${formatCurrency(savedTotal.balance)}.`
@@ -292,9 +300,19 @@ function EditTransaction({ user, setUser, transaction }: EditTransactionProps) {
           </div>
           <p className="repeat-help">
             {transaction.group
-              ? "This entry belongs to a repeating series. Saving changes the series."
+              ? "Choose whether changes affect only this occurrence or this and the future ones."
               : "Repeating entries are saved as scheduled dates on your calendar."}
           </p>
+          {transaction.group && (
+            <label className="series-scope">
+              <input
+                type="checkbox"
+                checked={applyToFuture}
+                onChange={(event) => setApplyToFuture(event.target.checked)}
+              />
+              <span>Apply changes to this and future occurrences</span>
+            </label>
+          )}
         </div>
         <div className="transaction-impact" aria-live="polite">
           <span>After this entry</span>
