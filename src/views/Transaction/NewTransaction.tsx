@@ -1,10 +1,10 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Temporal } from "@js-temporal/polyfill";
 import { toast } from "react-toastify";
 import { UserType, CategoryType } from "../../types.d";
 import { API_URL } from "../../util/api";
-import useCategoryOptions from "../../hooks/useCategoryOptions";
+import CategorySelect from "../../components/Category/CategorySelect";
 import useValidateTransaction from "../../hooks/useValidateTransaction";
 import exitButton from "../../assets/whiteExitButton.svg";
 import "../../styles/form.scss";
@@ -33,8 +33,6 @@ function NewTransaction({
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState<CategoryType | null>(null);
   const [disableSubmitButton, setDisableSubmitButton] = useState(true);
-  const categoriesDatalist = useRef<HTMLDataListElement>(null);
-  const categoryInput = useRef<HTMLInputElement>(null);
   const [repeats, setRepeats] = useState<"weekly" | "monthly" | null>(null);
 
   const [showNewCategory, setShowNewCategory] = useState(false);
@@ -48,10 +46,7 @@ function NewTransaction({
 
   const navigate = useNavigate();
 
-  useCategoryOptions({ user, categoriesDatalist });
   useValidateTransaction({
-    user,
-    categoryInput,
     amount,
     description,
     category,
@@ -68,23 +63,6 @@ function NewTransaction({
 
   const onDescriptionChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setDescription(event.target.value);
-  };
-
-  const onCategoryChange = async (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const selectedCategory = user.categories.find(
-      (c) => c.name === event.target.value
-    );
-    if (selectedCategory) {
-      await setCategory(selectedCategory);
-      if (categoryInput.current) {
-        categoryInput.current.placeholder = `${
-          selectedCategory.type === "Income" ? "( + )" : "( - )"
-        } ${event.target.value} `;
-        categoryInput.current.value = "";
-      }
-    }
   };
 
   const onDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -154,12 +132,6 @@ function NewTransaction({
       );
       if (created) {
         setCategory(created);
-        if (categoryInput.current) {
-          categoryInput.current.placeholder = `${
-            created.type === "Income" ? "( + )" : "( - )"
-          } ${created.name} `;
-          categoryInput.current.value = "";
-        }
       }
 
       resetNewCategoryForm();
@@ -287,28 +259,15 @@ function NewTransaction({
             </button>
           </div>
         )}
-        <div className="category-field">
-          <input
-            className="category-input"
-            ref={categoryInput}
-            name="category"
-            id="category"
-            list="categories-datalist"
-            onChange={onCategoryChange}
-          />
-          {category && (
-            <span
-              className={`category-type-badge ${
-                category.type === "Income" ? "is-income" : "is-expense"
-              }`}
-              title={`This is an ${category.type.toLowerCase()} category`}
-            >
-              <span className="category-type-dot" />
-              {category.type === "Income" ? "Income" : "Expense"}
-            </span>
-          )}
-        </div>
-        <datalist id="categories-datalist" ref={categoriesDatalist}></datalist>
+        <CategorySelect
+          id="category"
+          categories={user.categories}
+          transactions={user.transactions}
+          value={category}
+          onChange={setCategory}
+          placeholder="Choose a category"
+          onCreateNew={handleToggleNewCategory}
+        />
 
         <div className="new-category-toggle-row">
           <button

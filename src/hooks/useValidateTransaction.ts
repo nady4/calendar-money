@@ -1,9 +1,7 @@
 import { useEffect } from "react";
-import { UserType, CategoryType } from "../types.d";
+import { CategoryType } from "../types.d";
 
 interface useValidateTransactionProps {
-  user: UserType;
-  categoryInput: React.RefObject<HTMLInputElement>;
   amount: number;
   description: string;
   category: CategoryType | null;
@@ -11,32 +9,20 @@ interface useValidateTransactionProps {
 }
 
 const useValidateTransaction = ({
-  user,
-  categoryInput,
   amount,
   description,
   category,
   setDisableSubmitButton,
 }: useValidateTransactionProps) => {
   useEffect(() => {
-    const isCategoryValid =
-      category !== null ||
-      (categoryInput.current &&
-        user.categories.some((c) => c.name === categoryInput.current?.value));
+    const isCategoryValid = category !== null;
     const isAmountValid = amount > 0;
     const isDescriptionValid = description.trim().length > 0;
 
     setDisableSubmitButton(
       !(isCategoryValid && isAmountValid && isDescriptionValid)
     );
-  }, [
-    amount,
-    description,
-    category,
-    user.categories,
-    categoryInput,
-    setDisableSubmitButton,
-  ]);
+  }, [amount, description, category, setDisableSubmitButton]);
 };
 
 export default useValidateTransaction;

@@ -1,0 +1,260 @@
+@use "./variables" as vars;
+
+.category-select {
+  position: relative;
+  width: 100%;
+
+  .category-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    box-sizing: border-box;
+    background-color: vars.$bg-card-elevated;
+    border: 1px solid vars.$border-subtle;
+    border-radius: vars.$radius-sm;
+    color: vars.$text-primary;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+    &:hover {
+      border-color: vars.$border-strong;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: vars.$accent;
+      box-shadow: 0 0 0 3px vars.$accent-soft;
+    }
+
+    &[aria-expanded="true"] {
+      border-color: vars.$accent;
+      box-shadow: 0 0 0 3px vars.$accent-soft;
+    }
+
+    .category-select-chevron {
+      flex: 0 0 auto;
+      color: vars.$text-muted;
+      transition: transform 0.18s ease;
+    }
+
+    &[aria-expanded="true"] .category-select-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  .category-select-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .category-select-dot {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.18);
+  }
+
+  .category-select-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .category-select-placeholder {
+    color: vars.$text-muted;
+  }
+
+  .category-select-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: vars.$radius-pill;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    &.is-income {
+      background: vars.$positive-soft;
+      color: vars.$positive;
+      border: 1px solid color-mix(in srgb, vars.$positive 40%, transparent);
+    }
+
+    &.is-expense {
+      background: vars.$negative-soft;
+      color: vars.$negative;
+      border: 1px solid color-mix(in srgb, vars.$negative 40%, transparent);
+    }
+  }
+
+  .category-select-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    background: vars.$bg-card;
+    border: 1px solid vars.$border-strong;
+    border-radius: vars.$radius-sm;
+    box-shadow: vars.$shadow-pop;
+  }
+
+  .category-select-search {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 6px;
+    padding: 9px 12px;
+    background: vars.$bg-card-elevated;
+    border: 1px solid vars.$border-subtle;
+    border-radius: vars.$radius-sm;
+    color: vars.$text-primary;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 0.9rem;
+
+    &::placeholder {
+      color: vars.$text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: vars.$accent;
+      box-shadow: 0 0 0 3px vars.$accent-soft;
+    }
+  }
+
+  .category-select-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 280px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .category-select-group {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 6px;
+    background: vars.$bg-card;
+    color: vars.$text-muted;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .category-select-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: vars.$text-primary;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+
+    &.is-active {
+      background: vars.$bg-card-hover;
+    }
+
+    &.is-selected {
+      background: vars.$accent-soft;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, vars.$accent 45%, transparent);
+    }
+  }
+
+  .category-select-option-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .category-select-option-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .category-select-count {
+    flex: 0 0 auto;
+    min-width: 20px;
+    padding: 1px 7px;
+    border-radius: vars.$radius-pill;
+    background: vars.$bg-card-elevated;
+    color: vars.$text-muted;
+    font-family: vars.$font-mono;
+    font-size: 0.65rem;
+    text-align: center;
+  }
+
+  .category-select-sign {
+    flex: 0 0 auto;
+    width: 18px;
+    font-family: vars.$font-mono;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+
+    &.is-income {
+      color: vars.$positive;
+    }
+
+    &.is-expense {
+      color: vars.$negative;
+    }
+  }
+
+  .category-select-empty {
+    padding: 16px 10px;
+    color: vars.$text-muted;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .category-select-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 9px 10px;
+    border: 1px dashed vars.$border-strong;
+    border-radius: 8px;
+    background: transparent;
+    color: vars.$accent;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      background: vars.$accent-soft;
+      border-color: vars.$accent;
+    }
+  }
+}
