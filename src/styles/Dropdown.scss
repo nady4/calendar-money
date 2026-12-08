@@ -1,5 +1,13 @@
 @use "./variables" as vars;
 
+%dropdown-item-base {
+  width: 70%;
+  max-width: 340px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
 .dropdown-container {
   position: fixed;
   top: 0;
@@ -122,12 +130,7 @@
     gap: 8px;
 
     .dropdown-item {
-      width: 70%;
-      max-width: 340px;
-      margin: 0 auto;
-
-      display: flex;
-      align-items: center;
+      @extend %dropdown-item-base;
       justify-content: flex-start;
       padding: 10px 22px;
       border-radius: vars.$radius-pill;
@@ -186,12 +189,7 @@
     padding-bottom: 4vh;
 
     .dropdown-item {
-      width: 70%;
-      max-width: 340px;
-      margin: 0 auto;
-
-      display: flex;
-      align-items: center;
+      @extend %dropdown-item-base;
       justify-content: center;
       padding: 12px 24px;
       border-radius: vars.$radius-pill;
@@ -202,7 +200,6 @@
       border: 1px solid rgba(vars.$negative, 0.6);
       box-shadow: 0 0 16px rgba(vars.$negative, 0.45);
       text-align: center;
-      background-color: rgba(vars.$negative, 0.92);
       color: inherit;
 
       transition: all 0.2s ease;

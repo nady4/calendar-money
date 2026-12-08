@@ -1,4 +1,5 @@
 @use "./variables" as vars;
+@use "./shared" as *;
 
 .loading {
   display: flex;
@@ -15,10 +16,7 @@
     align-items: center;
     gap: 18px;
     padding: 32px 40px;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
+    @extend %card-surface;
     min-width: 240px;
   }
 

@@ -1,27 +1,14 @@
 @use "./variables" as vars;
+@use "./shared" as *;
 
 .legal {
-  min-height: 100vh;
-  background: vars.$bg-app;
-  color: vars.$text-primary;
-  font-family: "Nunito Sans", sans-serif;
+  @extend %page-shell;
   display: flex;
   flex-direction: column;
 }
 
 .legal-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 32px;
-  background: color-mix(in srgb, vars.$bg-app 78%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid vars.$border-subtle;
+  @extend %public-nav;
 
   :root[data-theme="light"] & {
     background: color-mix(in srgb, #ffffff 72%, transparent);
@@ -29,24 +16,10 @@
 }
 
 .legal-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.1rem;
-  text-decoration: none;
-  color: vars.$text-primary;
+  @extend %public-brand;
 
   .brand-mark {
-    width: 30px;
-    height: 30px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: vars.$bg-card-elevated;
-    border: 1px solid vars.$border-subtle;
-    border-radius: 8px;
-    padding: 4px;
+    @extend %public-brand-mark;
   }
 }
 
@@ -55,15 +28,7 @@
   gap: 24px;
 
   a {
-    color: vars.$text-secondary;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: transform 0.18s ease;
-
-    &:hover {
-      transform: scale(1.05);
-    }
+    @extend %public-nav-link;
   }
 }
 

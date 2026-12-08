@@ -1,5 +1,6 @@
 @use "./variables" as vars;
 @use "./buttons" as *;
+@use "./shared" as *;
 
 .auth-main {
   height: 100vh;
@@ -25,13 +26,9 @@
   .fieldset {
     width: 100%;
     max-width: 420px;
-    border: none;
     margin: 0;
     padding: 32px;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
+    @extend %card-surface;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -59,30 +56,16 @@
       }
 
       .input {
+        @extend %form-field;
         margin: 0;
         font-size: 1.05rem;
         text-align: left;
         width: 100%;
         padding: 12px 14px;
         box-sizing: border-box;
-        border: 1px solid vars.$border-subtle;
-        border-radius: vars.$radius-sm;
-        background-color: vars.$bg-card-elevated;
-        color: vars.$text-primary;
-        font-family: "Nunito Sans", sans-serif;
         transition:
           border-color 0.18s ease,
           box-shadow 0.18s ease;
-
-        &::placeholder {
-          color: vars.$text-muted;
-        }
-
-        &:focus {
-          border-color: vars.$accent;
-          box-shadow: 0 0 0 3px vars.$accent-soft;
-          outline: none;
-        }
       }
     }
 

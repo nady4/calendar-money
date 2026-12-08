@@ -1,13 +1,8 @@
 @use "./variables" as vars;
+@use "./shared" as *;
 
 .budgets-view {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-height: 100vh;
-  background: vars.$bg-app;
-  color: vars.$text-primary;
-  font-family: "Nunito Sans", sans-serif;
+  @extend %screen-view;
 
   .budgets-container {
     padding: 80px 24px 48px;
@@ -133,10 +128,7 @@
   }
 
   .card {
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
+    @extend %card-surface;
   }
 
   .card-title {
@@ -147,27 +139,14 @@
   }
 
   .segmented {
-    display: inline-flex;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-pill;
-    padding: 4px;
+    @extend %segmented-control;
 
     .seg {
-      background: transparent;
-      border: none;
-      color: vars.$text-secondary;
-      padding: 8px 20px;
-      border-radius: vars.$radius-pill;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
+      @extend %segmented-option;
       transition: all 0.18s ease;
 
       &.seg-active {
-        background: vars.$accent;
-        color: #fff;
-        box-shadow: 0 0 14px rgba(vars.$accent, 0.45);
+        @extend %segmented-option-active;
       }
     }
   }
@@ -183,9 +162,7 @@
     align-items: flex-start;
     gap: 6px;
     padding: 22px;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
+    @extend %card-outline;
 
     p,
     span {

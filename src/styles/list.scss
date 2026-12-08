@@ -1,13 +1,11 @@
 @use "variables" as vars;
 @use "buttons" as *;
+@use "./shared" as *;
 
 .list {
   width: 100%;
-  min-height: 100vh;
+  @extend %page-shell;
   overflow: hidden;
-  background: vars.$bg-app;
-  color: vars.$text-primary;
-  font-family: "Nunito Sans", sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,10 +134,7 @@
     justify-content: flex-start;
     overflow-y: auto;
     gap: 10px;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
+    @extend %card-surface;
 
     .item {
       width: 100%;

@@ -1,0 +1,124 @@
+@use "./variables" as vars;
+
+%card-surface {
+  background: vars.$bg-card;
+  border: 1px solid vars.$border-subtle;
+  border-radius: vars.$radius-card;
+  box-shadow: vars.$shadow-card;
+}
+
+%card-outline {
+  background: vars.$bg-card;
+  border: 1px solid vars.$border-subtle;
+  border-radius: vars.$radius-card;
+}
+
+%page-shell {
+  min-height: 100vh;
+  background: vars.$bg-app;
+  color: vars.$text-primary;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+%screen-view {
+  @extend %page-shell;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+%public-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 32px;
+  background: color-mix(in srgb, vars.$bg-app 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid vars.$border-subtle;
+}
+
+%public-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: vars.$text-primary;
+}
+
+%public-brand-mark {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: vars.$bg-card-elevated;
+  border: 1px solid vars.$border-subtle;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+%public-nav-link {
+  color: vars.$text-secondary;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.18s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+%form-control {
+  border: 1px solid vars.$border-subtle;
+  border-radius: vars.$radius-sm;
+  background-color: vars.$bg-card-elevated;
+  color: vars.$text-primary;
+  font-family: "Nunito Sans", sans-serif;
+
+  &:focus {
+    outline: none;
+    border-color: vars.$accent;
+    box-shadow: 0 0 0 3px vars.$accent-soft;
+  }
+}
+
+%form-field {
+  @extend %form-control;
+
+  &::placeholder {
+    color: vars.$text-muted;
+  }
+}
+
+%segmented-control {
+  display: inline-flex;
+  background: vars.$bg-card;
+  border: 1px solid vars.$border-subtle;
+  border-radius: vars.$radius-pill;
+  padding: 4px;
+}
+
+%segmented-option {
+  background: transparent;
+  border: none;
+  color: vars.$text-secondary;
+  padding: 8px 20px;
+  border-radius: vars.$radius-pill;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+%segmented-option-active {
+  background: vars.$accent;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(vars.$accent, 0.45);
+}

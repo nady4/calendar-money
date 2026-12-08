@@ -1,26 +1,13 @@
 @use "./variables" as vars;
+@use "./shared" as *;
 
 .landing {
-  min-height: 100vh;
-  background: vars.$bg-app;
-  color: vars.$text-primary;
-  font-family: "Nunito Sans", sans-serif;
+  @extend %page-shell;
   overflow-x: hidden;
 }
 
 .landing-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 32px;
-  background: color-mix(in srgb, vars.$bg-app 78%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid vars.$border-subtle;
+  @extend %public-nav;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -40,24 +27,10 @@
 }
 
 .landing-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.1rem;
-  text-decoration: none;
-  color: vars.$text-primary;
+  @extend %public-brand;
 
   .brand-mark {
-    width: 30px;
-    height: 30px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: vars.$bg-card-elevated;
-    border: 1px solid vars.$border-subtle;
-    border-radius: 8px;
-    padding: 4px;
+    @extend %public-brand-mark;
 
     img,
     & {
@@ -71,15 +44,7 @@
   gap: 28px;
 
   a {
-    color: vars.$text-secondary;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: transform 0.18s ease;
-
-    &:hover {
-      transform: scale(1.05);
-    }
+    @extend %public-nav-link;
   }
 }
 
@@ -315,11 +280,8 @@
 .screenshot-frame {
   position: relative;
   width: 100%;
-  border-radius: vars.$radius-card;
+  @extend %card-surface;
   overflow: hidden;
-  background: vars.$bg-card;
-  border: 1px solid vars.$border-subtle;
-  box-shadow: vars.$shadow-card;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -408,9 +370,7 @@
 }
 
 .feature-card {
-  background: vars.$bg-card;
-  border: 1px solid vars.$border-subtle;
-  border-radius: vars.$radius-card;
+  @extend %card-outline;
   padding: 22px;
   transition:
     transform 0.25s ease,
@@ -472,11 +432,8 @@
   gap: 22px;
 
   .preview-item {
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
+    @extend %card-surface;
     padding: 18px;
-    box-shadow: vars.$shadow-card;
     overflow: hidden;
     display: flex;
     flex-direction: column;

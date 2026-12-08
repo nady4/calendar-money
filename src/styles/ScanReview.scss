@@ -1,12 +1,21 @@
 @use "./variables" as vars;
 @use "./buttons" as *;
+@use "./shared" as *;
+
+%scan-control {
+  @extend %form-control;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
 
 .scan-review {
   width: 100%;
-  min-height: 100vh;
-  background: vars.$bg-app;
-  color: vars.$text-primary;
-  font-family: "Nunito Sans", sans-serif;
+  @extend %page-shell;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -154,10 +163,7 @@
     max-width: 420px;
     margin-top: 24px;
     padding: 24px;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
+    @extend %card-surface;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -447,10 +453,7 @@
 
   .scan-review-table {
     width: 100%;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
+    @extend %card-surface;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -485,24 +488,7 @@
     }
 
     .cell {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid vars.$border-subtle;
-      border-radius: vars.$radius-sm;
-      background: vars.$bg-card-elevated;
-      color: vars.$text-primary;
-      font-family: "Nunito Sans", sans-serif;
-      font-size: 0.9rem;
-      box-sizing: border-box;
-      transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
-
-      &:focus {
-        outline: none;
-        border-color: vars.$accent;
-        box-shadow: 0 0 0 3px vars.$accent-soft;
-      }
+      @extend %scan-control;
 
       &::placeholder {
         color: vars.$text-muted;
@@ -530,24 +516,7 @@
       gap: 6px;
 
       .category-input {
-        width: 100%;
-        padding: 8px 10px;
-        border: 1px solid vars.$border-subtle;
-        border-radius: vars.$radius-sm;
-        background: vars.$bg-card-elevated;
-        color: vars.$text-primary;
-        font-family: "Nunito Sans", sans-serif;
-        font-size: 0.9rem;
-        box-sizing: border-box;
-        transition:
-          border-color 0.15s ease,
-          box-shadow 0.15s ease;
-
-        &:focus {
-          outline: none;
-          border-color: vars.$accent;
-          box-shadow: 0 0 0 3px vars.$accent-soft;
-        }
+        @extend %scan-control;
 
         &.is-missing {
           border-color: rgba(vars.$negative, 0.6);

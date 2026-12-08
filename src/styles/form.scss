@@ -1,12 +1,10 @@
 @use "./variables" as vars;
 @use "./buttons" as *;
+@use "./shared" as *;
 
 .form {
   width: 100%;
-  min-height: 100vh;
-  background: vars.$bg-app;
-  color: vars.$text-primary;
-  font-family: "Nunito Sans", sans-serif;
+  @extend %page-shell;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,12 +43,9 @@
   }
 
   form {
+    @extend %card-surface;
     width: 100%;
     max-width: 420px;
-    background: vars.$bg-card;
-    border: 1px solid vars.$border-subtle;
-    border-radius: vars.$radius-card;
-    box-shadow: vars.$shadow-card;
     padding: 32px;
     box-sizing: border-box;
     display: flex;
@@ -69,28 +64,14 @@
     }
 
     input {
+      @extend %form-field;
       width: 100%;
       padding: 11px 14px;
       margin: 0;
       box-sizing: border-box;
-      border: 1px solid vars.$border-subtle;
-      border-radius: vars.$radius-sm;
-      background-color: vars.$bg-card-elevated;
-      color: vars.$text-primary;
-      font-family: "Nunito Sans", sans-serif;
       font-size: 1rem;
       text-align: left;
       transition: all 0.18s ease;
-
-      &::placeholder {
-        color: vars.$text-muted;
-      }
-
-      &:focus {
-        outline: none;
-        border-color: vars.$accent;
-        box-shadow: 0 0 0 3px vars.$accent-soft;
-      }
     }
 
     .repeat-container {
